@@ -1,6 +1,39 @@
 # AISummary
 用于 MediaWiki 的一个插件，可以在页面历史、最近更改、用户贡献列表等地方，显示由 AI 生成的摘要信息
 
+## 本项目需要配合后端使用！
+**作用**：把外部 AI 生成的修订摘要按 `revid` 写入/覆盖 `ai_summary` 表。
+```
+/api.php?action=aisummary&format=json
+```
+
+**请求参数**：
+
+| 参数 | 必填 | 说明 |
+|---|---|---|
+| `token` | 是 | 访问令牌，需匹配 `$wgAISummaryToken` |
+| `revid` | 是 | 修订版本 ID |
+| `content` | 是 | AI 摘要文本 |
+| `timestamp` | 是 | 14 位时间戳，如 `20261212103000` |
+| `model` | 否 | 生成摘要的模型名 |
+
+**成功返回**：
+```json
+{
+  "aisummary": {
+    "result": "success",
+    "message": "Record with revid 12345 has been updated.",
+    "revid": 12345,
+    "affected_rows": 2
+  }
+}
+```
+**错误码**：
+- `badtoken`：令牌错误
+- `missingfields`：缺少必填字段
+- `invalidtimestamp`：时间戳格式错误
+- `internalerror`：服务端异常
+
 ## css示例
 这是一个简单的 CSS 示例，可以直接复制到 MediaWiki 的 `MediaWiki:Common.css` 页面中使用
 ```css
